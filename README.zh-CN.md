@@ -2,7 +2,7 @@
 
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg?style=flat-square)](LICENSE)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows%20only-0078D6.svg?style=flat-square&logo=windows&logoColor=white)](#环境要求)
-[![OBS Studio: 31.1+](https://img.shields.io/badge/OBS%20Studio-31.1%2B-302E31.svg?style=flat-square&logo=obsstudio&logoColor=white)](https://obsproject.com/)
+[![OBS Studio: 32.2+](https://img.shields.io/badge/OBS%20Studio-32.2%2B-302E31.svg?style=flat-square&logo=obsstudio&logoColor=white)](https://obsproject.com/)
 [![Version: 1.0.0](https://img.shields.io/badge/version-1.0.0-green.svg?style=flat-square)](buildspec.json)
 [![GitHub stars](https://img.shields.io/github/stars/jiejiebiezheyang/window-shield-for-obs?style=flat-square)](https://github.com/jiejiebiezheyang/window-shield-for-obs/stargazers)
 
@@ -35,8 +35,8 @@ Window Shield for OBS（窗口保护）是一款仅支持 Windows 的 [OBS Studi
 
 | 组件          | 版本        |
 | ------------- | ----------- |
-| OBS Studio    | 31.1+       |
-| Visual Studio | 17 2022     |
+| OBS Studio    | 32.2+       |
+| Visual Studio | 2026（v18） |
 | CMake         | 3.28 - 3.30 |
 
 ## 构建
@@ -46,9 +46,10 @@ Window Shield for OBS（窗口保护）是一款仅支持 Windows 的 [OBS Studi
 ```powershell
 cmake --preset windows-x64
 cmake --build --preset windows-x64
+cmake --install build_x64 --config RelWithDebInfo
 ```
 
-构建成功后，将生成的 `window-shield-for-obs` 模块复制到 OBS 插件目录（例如 `C:\Program Files\obs-studio\obs-plugins\64bit\`），然后重启 OBS。
+默认安装到 `%ProgramData%\obs-studio\plugins\window-shield-for-obs\`；如需安装到其它位置，可通过 `--prefix` 指定，然后重启 OBS。构建产物同时位于 `build_x64\rundir\RelWithDebInfo`。
 
 > **注意：** 插件必须使用与你已安装 OBS 版本相匹配的 `libobs` 编译，才能正常加载。
 

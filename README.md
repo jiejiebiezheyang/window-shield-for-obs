@@ -2,7 +2,7 @@
 
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg?style=flat-square)](LICENSE)
 [![Platform: Windows](https://img.shields.io/badge/Platform-Windows%20only-0078D6.svg?style=flat-square&logo=windows&logoColor=white)](#requirements)
-[![OBS Studio: 31.1+](https://img.shields.io/badge/OBS%20Studio-31.1%2B-302E31.svg?style=flat-square&logo=obsstudio&logoColor=white)](https://obsproject.com/)
+[![OBS Studio: 32.2+](https://img.shields.io/badge/OBS%20Studio-32.2%2B-302E31.svg?style=flat-square&logo=obsstudio&logoColor=white)](https://obsproject.com/)
 [![Version: 1.0.0](https://img.shields.io/badge/version-1.0.0-green.svg?style=flat-square)](buildspec.json)
 [![GitHub stars](https://img.shields.io/github/stars/jiejiebiezheyang/window-shield-for-obs?style=flat-square)](https://github.com/jiejiebiezheyang/window-shield-for-obs/stargazers)
 
@@ -35,8 +35,8 @@ Because `SetWindowDisplayAffinity` must be invoked inside the process that owns 
 
 | Component     | Version     |
 | ------------- | ----------- |
-| OBS Studio    | 31.1+       |
-| Visual Studio | 17 2022     |
+| OBS Studio    | 32.2+       |
+| Visual Studio | 2026 (v18)  |
 | CMake         | 3.28 - 3.30 |
 
 ## Building
@@ -46,17 +46,20 @@ This project is based on the [OBS plugin template](https://github.com/obsproject
 ```powershell
 cmake --preset windows-x64
 cmake --build --preset windows-x64
+cmake --install build_x64 --config RelWithDebInfo
 ```
 
-After a successful build, copy the produced `window-shield-for-obs` module into the OBS plugin directory (for example `C:\Program Files\obs-studio\obs-plugins\64bit\`), then restart OBS.
+By default the plugin is installed into `%ProgramData%\obs-studio\plugins\window-shield-for-obs\`. Use `--prefix` to install elsewhere, and restart OBS afterwards. The build output is also available in `build_x64\rundir\RelWithDebInfo`.
 
 > **Note:** The plugin must be compiled against a `libobs` version matching your installed OBS build, otherwise it will fail to load.
 
 ## Usage
 
 1. Launch OBS Studio.
-2. Open **Tools → Window Shield Settings**.
+2. Open **Tools → 窗口保护设置** (Window Shield Settings).
 3. Check the windows you want to hide; uncheck them to restore visibility.
+
+> The plugin UI is currently in Simplified Chinese.
 
 ## Disclaimer
 
