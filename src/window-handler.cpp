@@ -30,10 +30,6 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 #include <vector>
 #include <algorithm>
 
-#pragma comment(lib, "user32.lib")
-#pragma comment(lib, "dwmapi.lib")
-#pragma comment(lib, "psapi.lib")
-
 /**
   * @brief EnumWindows 回调函数的用户数据结构
   */
@@ -274,6 +270,10 @@ void WindowHandler::SetWindowDisplayAffinity(HWND hWnd, int dwAffinity)
 	// 检测目标进程是否为 32 位（在 64 位系统上运行）
 	BOOL is32Bit = FALSE;
 	IsWow64Process(procHandle, &is32Bit);
+	USHORT wowInfo = 0;
+	if (IsWow64Process2(procHandle, &wowInfo, nullptr)) {
+		is32Bit = (wowInfo == IMAGE_FILE_MACHINE_I386) || (wowInfo == IMAGE_FILE_MACHINE_ARMNT);
+	}
 
 	// 查找 SetWindowDisplayAffinity 函数地址
 	unsigned long long funcAddr = FindSetWindowDisplayAffinityAddress(procHandle, is32Bit);
