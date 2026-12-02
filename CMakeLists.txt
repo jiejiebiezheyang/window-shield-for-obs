@@ -16,6 +16,17 @@ add_library(${CMAKE_PROJECT_NAME} MODULE)
 find_package(libobs REQUIRED)
 target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE OBS::libobs)
 
+target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE 
+    user32
+    dwmapi
+    psapi
+    kernel32
+    comctl32
+    advapi32
+    Shell32.lib
+    winhttp.lib
+)
+
 if(ENABLE_FRONTEND_API)
   find_package(obs-frontend-api REQUIRED)
   target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE OBS::obs-frontend-api)
